@@ -2,7 +2,7 @@
 
 The web page for [Soundings](https://github.com/dhruva137/soundings), a free Windows app that shows what fills a PC.
 
-Live at: LIVE_URL
+Live at: https://soundout.vercel.app
 
 It is plain HTML, CSS and JavaScript. There is nothing to build, and the page loads nothing from other sites.
 
