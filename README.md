@@ -7,7 +7,6 @@
 | Way | Command |
 |---|---|
 | Installer | Download `Soundings_x.y.z_x64-setup.exe` from [Releases](https://github.com/dhruva137/soundings/releases/latest) and run it. No admin rights needed. |
-| npx | `npx soundings-app` downloads the latest installer, checks its SHA-256 and runs it. |
 | winget | `winget install dhruva137.Soundings` (once the manifest is accepted into winget-pkgs). |
 
 Windows 10 or 11, 64-bit. The installer is about 1.6 MB and puts Soundings in your Start menu and on your Desktop.
@@ -45,7 +44,7 @@ Soundings can answer Claude's questions about your PC ("what's filling my drive?
   /plugin marketplace add dhruva137/soundings
   /plugin install soundings@soundings
   ```
-- **Anything else that speaks MCP:** command `npx -y soundings-app mcp`.
+- **Anything else that speaks MCP:** command `%LOCALAPPDATA%\Soundings\soundings.exe --mcp`.
 
 Tools: `pc_overview`, `storage_map`, `large_files`, `old_files`, `duplicate_files`, `project_build_folders`, `installed_apps`, `app_usage`, `startup_items`, `developer_tools`, `developer_caches`, `games`, `crash_history`, `downloads_summary`. All are read-only.
 
