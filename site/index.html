@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soundings: see what is filling your Windows PC</title>
+  <meta name="description" content="A free Windows app that maps a drive by size, finds duplicates and lists crashes. It never deletes your files. Try the map in the page on an invented drive.">
+  <meta name="theme-color" content="#173a7a">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="map.js"></script>
+</head>
+<body>
+<a class="skip" href="#more">Skip the map</a>
+
+<div class="deep">
+  <header class="bar wrap">
+    <a class="brand" href="#top" id="top"><img src="icon.svg" alt="" width="48" height="48"><span>Soundings</span></a>
+    <nav aria-label="Page">
+      <a href="#more">What it shows</a>
+      <a href="#network">Privacy</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/dhruva137/soundings">Source</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap opening">
+      <div class="say">
+        <h1>See what is filling your Windows PC</h1>
+        <p>Soundings maps a drive by size, so you can follow the space down to the folder that holds it. It only looks. Deleting is left to you.</p>
+      </div>
+      <div class="get">
+        <a class="button" href="https://github.com/dhruva137/soundings/releases/download/v0.2.0/Soundings_0.2.0_x64-setup.exe">Download for Windows</a>
+        <p>Free. Version 0.2.0, 1.6 MB, for 64-bit Windows 10 or 11. The installer is not signed, so <a href="#install">Windows may warn you</a>.</p>
+      </div>
+    </div>
+
+    <section class="wrap demo" id="demo" aria-labelledby="demo-title">
+      <h2 class="hidden" id="demo-title">Try the disk map</h2>
+      <nav class="line" id="line" aria-label="Folders above this one">
+        <span class="rope" id="rope"></span>
+        <ol id="levels"></ol>
+        <svg class="lead" id="lead" viewBox="0 0 24 56" width="24" height="56" aria-hidden="true"><path d="M12 0v8" stroke="#9cc3ff" stroke-width="2"/><path d="M9 8h6l5 40-3 7H7l-3-7Z" fill="#fff"/></svg>
+      </nav>
+
+      <div class="chart">
+        <div class="disc" id="disc">
+          <canvas id="map" aria-hidden="true"></canvas>
+          <button class="centre" id="centre" type="button"><b id="c-size"></b><span id="c-name"></span></button>
+        </div>
+        <p class="example">Example drive with invented names and sizes</p>
+        <ul class="legend" id="legend" aria-label="Map colours"></ul>
+      </div>
+
+      <div class="inside">
+        <ul id="rows"></ul>
+        <p class="short" id="short">Pick a ring or a folder to go down. Pick the middle to come back up.</p>
+        <p class="hidden" id="status" role="status"></p>
+        <noscript><p>The example map needs JavaScript. The rest of this page does not.</p></noscript>
+      </div>
+    </section>
+  </main>
+</div>
+
+<section class="wrap part" id="more">
+  <h2>What else it can tell you</h2>
+  <div class="answers">
+    <div>
+      <h3>Which files are big, forgotten or doubled?</h3>
+      <p>Storage lists large files, files not used for a year, and true duplicates, compared by content. It also adds up rebuildable project folders such as <code>node_modules</code>, and shows which sites your downloads came from.</p>
+    </div>
+    <div>
+      <h3>What is installed, and who put it there?</h3>
+      <p>Apps sorts programs into the ones you installed, the ones that came with the PC, the manufacturer's and Windows' own. It shows which you really use, and what starts with Windows.</p>
+    </div>
+    <div>
+      <h3>Which Python actually runs?</h3>
+      <p>Developer finds every copy of Python, Node.js, Java, Git and other tools, and marks the one your PATH picks. It sizes package caches and downloaded AI models too.</p>
+    </div>
+    <div>
+      <h3>Where are all the games?</h3>
+      <p>Games brings Steam, Epic, GOG, Xbox, Ubisoft and Rockstar libraries into one list with sizes.</p>
+    </div>
+    <div>
+      <h3>Why did it restart last night?</h3>
+      <p>Stability reads the Windows event logs and puts blue screens, hard restarts, graphics resets and app crashes on one timeline, next to driver installs and Windows updates.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap part">
+  <h2>It never deletes your files</h2>
+  <div class="prose">
+    <p>There is no delete, move or recycle command for your files anywhere in the app. You put files on a shortlist and press Show. File Explorer opens at the file, and you decide there.</p>
+    <p>When you come back, the shortlist drops what is gone and tells you how much space that freed.</p>
+    <p>Mapping reads names, sizes and dates. A full drive usually takes one to three minutes. File contents are compared only to find duplicates, and only when you open that tab.</p>
+  </div>
+</section>
+
+<div class="tint">
+  <section class="wrap part" id="network">
+    <h2>What leaves your PC</h2>
+    <div>
+      <p class="lede">These answers come from reading the source of version 0.2.0. The app has no accounts, no analytics, no crash reports and no update check.</p>
+      <table>
+        <thead><tr><th scope="col">When you</th><th scope="col">What happens</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Use the app</th><td>Its own code opens no internet connection. The map, shortlist and settings stay on your PC.</td></tr>
+          <tr><th scope="row">Ask what a crash means</th><td>Your browser opens a Microsoft Learn page.</td></tr>
+          <tr><th scope="row">Install without WebView2</th><td>The installer downloads WebView2 from Microsoft. The app's window is drawn with it. Windows 11 already includes it, and Microsoft runs and updates it separately.</td></tr>
+          <tr><th scope="row">Turn on Claude access</th><td>This is off by default. If you turn it on and connect Claude, it can ask for file names, sizes, apps and crash history. The answers become part of your chat with Claude. It cannot change or delete anything through Soundings.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<section class="wrap part" id="install">
+  <h2>Install</h2>
+  <div>
+    <ol class="steps">
+      <li><p><a href="https://github.com/dhruva137/soundings/releases/download/v0.2.0/Soundings_0.2.0_x64-setup.exe">Download Soundings_0.2.0_x64-setup.exe</a> and run it. It does not need admin rights.</p></li>
+      <li><p>Windows may say it protected your PC from an unknown publisher, because the installer has no code signature. To go on, choose More info, then Run anyway.</p>
+        <details><summary>Check the file first</summary>
+          <p>Run this in PowerShell, in the folder you downloaded to:</p>
+          <pre tabindex="0"><code>Get-FileHash .\Soundings_0.2.0_x64-setup.exe</code></pre>
+          <p>The SHA-256 should be:</p>
+          <pre tabindex="0"><code>53f88355912817d020e99a5bb5807613589bc5f554d69dbce7d32925092bf4d2</code></pre>
+        </details></li>
+      <li><p>Open Soundings, go to Storage and press Map.</p></li>
+    </ol>
+    <dl class="facts">
+      <div><dt>Price</dt><dd>Free</dd></div>
+      <div><dt>Installer</dt><dd>1.6 MB</dd></div>
+      <div><dt>Needs</dt><dd>Windows 10 or 11, 64-bit</dd></div>
+      <div><dt>Licence</dt><dd><a href="https://github.com/dhruva137/soundings/blob/main/LICENSE">MIT, open source</a></dd></div>
+      <div><dt>Release</dt><dd><a href="https://github.com/dhruva137/soundings/releases/tag/v0.2.0">0.2.0 notes, 21 November 2026</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="deep foot">
+  <div class="wrap">
+    <p>Soundings is made by <a href="https://github.com/dhruva137">Dhruva P Gowda</a>. Found a problem? <a href="https://github.com/dhruva137/soundings/issues">Report it on GitHub</a>.</p>
+    <p>A sounding is a measurement of depth. Sailors took one by lowering a weight on a marked line.</p>
+  </div>
+</footer>
+</body>
+</html>
